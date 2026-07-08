@@ -1,0 +1,32 @@
+{
+	"name": "@nanstey/pi-command-shortcuts",
+	"version": "0.1.0",
+	"description": "Bind keyboard shortcuts to any extension slash command in pi via a JSON config",
+	"keywords": [
+		"pi-package",
+		"pi",
+		"extension",
+		"keybindings",
+		"shortcuts",
+		"commands"
+	],
+	"author": "Noel Anstey",
+	"license": "MIT",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/nanstey/pi-command-shortcuts.git"
+	},
+	"files": [
+		"extensions",
+		"README.md"
+	],
+	"pi": {
+		"extensions": [
+			"./extensions"
+		]
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
