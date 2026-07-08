@@ -77,6 +77,10 @@ function loadConfig(): Record<string, BindingSpec> {
 // ── Module discovery ─────────────────────────────────────────────────────────
 /** Resolve a settings "packages" entry (or a `from` value) to a package dir. */
 function resolvePackageDir(entry: string): string {
+	// git:host/owner/repo -> cloned under <agentDir>/git/host/owner/repo.
+	if (entry.startsWith("git:")) {
+		return join(getAgentDir(), "git", entry.slice(4));
+	}
 	const name = entry.startsWith("npm:") ? entry.slice(4) : entry;
 	// Bare package name (possibly scoped) -> installed under npm/node_modules.
 	if (!name.includes("/") || name.startsWith("@")) {
@@ -129,9 +133,8 @@ function candidateModules(spec: BindingSpec): string[] {
 	if (!Array.isArray(packages)) return [];
 	const files: string[] = [];
 	for (const entry of packages) {
-		if (entry === "@nanstey/pi-command-shortcuts" || entry === "npm:@nanstey/pi-command-shortcuts") {
-			continue; // skip self
-		}
+		if (typeof entry !== "string") continue;
+		if (entry.includes("pi-command-shortcuts")) continue; // skip self (any install form)
 		files.push(...packageExtensionFiles(resolvePackageDir(entry)));
 	}
 	return files;
